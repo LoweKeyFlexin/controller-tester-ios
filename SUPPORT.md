@@ -58,6 +58,40 @@ Three things to try, in order:
 
 That's fine. When a keyboard is connected and no gamepad is, the buttons panel shows live key presses automatically. The **Varmilo HA10** works this way. Keep it in keyboard mode for iOS; its gamepad mode reads as a mouse and surfaces nothing.
 
+### Using a mouse or trackball on iPhone (AssistiveTouch required)
+
+iPadOS enables wired and Bluetooth pointer input automatically. On **iPhone**, iOS detects a plugged-in mouse or trackball but blocks live clicks and movement until **AssistiveTouch** is turned on:
+
+1. Open **Settings** and tap **Accessibility**.
+2. Tap **Touch**.
+3. Tap **AssistiveTouch** and toggle **AssistiveTouch** **ON**.
+
+<p>
+  <img src="./images/mouse-iphone/01-settings-accessibility.png" width="230" alt="Step 1: Settings -> Accessibility">
+  <img src="./images/mouse-iphone/02-accessibility-touch.png" width="230" alt="Step 2: Accessibility -> Touch">
+  <img src="./images/mouse-iphone/03-touch-assistivetouch.png" width="230" alt="Step 3: Touch -> AssistiveTouch">
+</p>
+
+> If you don't want the floating AssistiveTouch menu circle on screen, you can lower **Idle Opacity** or turn off **Always Show Menu** inside **Settings → Accessibility → Touch → AssistiveTouch**.
+
+### iPhone asks "Headphones" or "Other Device" when plugging in a wired controller
+
+Many fightsticks and controllers with a built-in 3.5 mm headset jack (such as the Hori Fighting Stick Alpha, Victrix Pro BFG, and DualSense) trigger an iOS USB audio popup when plugged in. Choose **Other Device**.
+
+If you accidentally tapped **Headphones**, undo it like this *(keep the controller plugged in if **USB Audio Accessories** doesn't appear)*:
+
+1. Open **Settings** and tap **Sounds & Haptics**.
+2. Scroll down to **Headphones** and tap **Headphone Safety**.
+3. Tap **USB Audio Accessories**.
+4. Toggle **Connected To Headphones** **OFF** (`4a`) for the plugged-in controller, or tap **Forget All USB Audio Accessories** (`4b`) so iOS asks again on replug.
+
+<p>
+  <img src="./images/usb-audio-iphone/01-settings-sounds-haptics.png" width="205" alt="Step 1: Settings -> Sounds & Haptics">
+  <img src="./images/usb-audio-iphone/02-sounds-headphone-safety.png" width="205" alt="Step 2: Sounds & Haptics -> Headphone Safety">
+  <img src="./images/usb-audio-iphone/03-headphone-safety-usb-audio.png" width="205" alt="Step 3: Headphone Safety -> USB Audio Accessories">
+  <img src="./images/usb-audio-iphone/04-usb-audio-forget.png" width="205" alt="Step 4: Toggle Connected To Headphones OFF or Forget All USB Audio Accessories">
+</p>
+
 ### How is reaction time measured?
 
 Results show in milliseconds and in **frames at 60 fps**, the FGC standard, so the number means the same thing across devices. On ProMotion screens (iPad Pro, iPhone 13 Pro and later) input sampling runs up to 120 Hz. Good for A/B-ing two boards: if one adds 3 frames of latency, you'll see it.
