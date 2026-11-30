@@ -11,12 +11,12 @@ iOS sees a controller through Apple's GameController framework. If iOS recognize
 **Works natively:**
 
 - PlayStation DualSense, DualSense Edge, DualShock 4
-- Nintendo Switch Pro Controller and Joy-Cons
+- Nintendo Switch Pro Controller, Joy-Cons, and NSO N64 Controller (Bluetooth)
 - Xbox Wireless Controllers (Series / Bluetooth models)
-- 8BitDo pads in most modes
+- 8BitDo pads in most modes *(for the **8BitDo 64**, use **Bluetooth in `S` mode** — see below)*
 - Most generic Bluetooth gamepads
-- Sticks and leverless boards set to **Switch** or **XInput** mode
-- Keyboards, which covers fightsticks and leverless boards running in **keyboard mode**
+- Arcade sticks and leverless boards that iOS recognizes as a native gamepad over Bluetooth or USB *(for example, the **Varmilo FK2** is a PC-only leverless that iOS recognizes as a `GCXboxGamepad`, whereas wired Xbox 360 XInput modes on other sticks are ignored by iOS)*
+- Keyboards, which covers fightsticks and leverless boards running in **keyboard mode** (such as the **Varmilo HA10**)
 
 **Doesn't work natively:** anything that leans on Sony's PS5 authentication chip. iOS only speaks that protocol for first-party DualSense and DualShock 4, so these won't show up on their own:
 
@@ -56,7 +56,16 @@ Three things to try, in order:
 
 ### My fightstick pairs as a keyboard
 
-That's fine. When a keyboard is connected and no gamepad is, the buttons panel shows live key presses automatically. The **Varmilo HA10** works this way. Keep it in keyboard mode for iOS; its gamepad mode reads as a mouse and surfaces nothing.
+That's fine. When a keyboard is connected and no gamepad is, the buttons panel shows live key presses automatically. The **Varmilo HA10** works this way: slide the top-right toggle **right** into **Keyboard Mode** for iOS (its Controller Mode uses an internal Brook board whose PS5/AUTO mode stalls on Sony's USB handshake, and whose PC, PS4, and Switch modes don't register over USB on iOS).
+
+### 8BitDo 64 controller connects over USB but no buttons work
+
+Over wired USB-C on iOS, the **8BitDo 64** either shows up as **N64 Controller** with zero inputs (`S` mode) or as a keyboard/mouse (`D` mode). Pair it over **Bluetooth** instead:
+
+1. Unplug the USB-C cable.
+2. Flip the switch on the back to **`S`**.
+3. Press **Start** to turn it on, then hold the small **Pair** button on the top edge (next to the USB-C port) for **3 seconds** until the LEDs blink rapidly.
+4. On iPhone or iPad, open **Settings → Bluetooth** and tap **N64 Controller**.
 
 ### Using a mouse or trackball on iPhone (AssistiveTouch required)
 
