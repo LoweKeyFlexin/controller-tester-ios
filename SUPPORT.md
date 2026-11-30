@@ -11,18 +11,20 @@ iOS sees a controller through Apple's GameController framework. If iOS recognize
 **Works natively:**
 
 - PlayStation DualSense, DualSense Edge, DualShock 4
-- Nintendo Switch Pro Controller, Joy-Cons, and NSO N64 Controller (Bluetooth)
-- Xbox Wireless Controllers (Series / Bluetooth models)
-- 8BitDo pads in most modes *(for the **8BitDo 64**, use **Bluetooth in `S` mode** — see below)*
+- Nintendo Switch Pro Controller (**Bluetooth or wired USB-C**), Joy-Cons, and NSO N64 Controller (Bluetooth)
+- Xbox Wireless Controllers (Series / Bluetooth models) and **wired Xbox 360** gamepads
+- 8BitDo pads in most modes *(for the **8BitDo 64**, use **Bluetooth in `S` mode** — see below; the **8BitDo Ultimate Wireless (PC)** works wired in **D-Input** mode, though Apple's generic HID driver doesn't expose gyro or vibration in that mode)*
 - Most generic Bluetooth gamepads
-- Arcade sticks and leverless boards that iOS recognizes as a native gamepad over Bluetooth or USB *(for example, the **Varmilo FK2** is a PC-only leverless that iOS recognizes as a `GCXboxGamepad`, whereas wired Xbox 360 XInput modes on other sticks are ignored by iOS)*
+- Arcade sticks and leverless boards that iOS recognizes as a native gamepad over Bluetooth or USB *(for example, the **Varmilo FK2** and **JunkFood Arcades SWORL — Standard edition in PC mode** work natively over USB-C; the **SWORL Multiconsole with Brook board** only connects to iOS in **Switch mode** as `POKKEN CONTROLLER`)*
 - Keyboards, which covers fightsticks and leverless boards running in **keyboard mode** (such as the **Varmilo HA10**)
 
-**Doesn't work natively:** anything that leans on Sony's PS5 authentication chip. iOS only speaks that protocol for first-party DualSense and DualShock 4, so these won't show up on their own:
+**Doesn't work natively on iOS:** anything that leans on Sony's PS5 authentication chip or uses a non-allowlisted vendor USB/Bluetooth HID profile. iOS only speaks those protocols for first-party Sony, Microsoft, and Nintendo controllers (plus MFi), so these won't show up on their own:
 
 - Victrix Pro BFG and Pro KO (all PS5 / PS4 / PC modes)
 - Qanba Obsidian and Sapphire
+- Corsair Novablade PRO *(wired PS5 / PS4 / PC and Bluetooth — iOS Settings shows a controller icon over Bluetooth, but iOS doesn't expose inputs to apps)*
 - Brook FGC converters and DualSense-impersonator boards
+- Third-party wired Switch-HID pads such as the **PowerA Nintendo Switch Fusion FightPad** *(unlike the official Nintendo Switch Pro Controller, third-party wired Switch pads aren't recognized over USB on iOS)*
 
 Don't give up on those. A **MAYFLASH Magic NS2 in macOS Mode** rescues most of them. More on that below.
 
