@@ -14,6 +14,7 @@ iOS sees a controller through Apple's GameController framework. If iOS recognize
 - Nintendo Switch Pro Controller (**Bluetooth or wired USB-C**), Joy-Cons, and NSO N64 Controller (Bluetooth)
 - Xbox Wireless Controllers (Series / Bluetooth models) and **wired Xbox 360** gamepads
 - 8BitDo pads in most modes *(for the **8BitDo 64**, use **Bluetooth in `S` mode** — see below; the **8BitDo Ultimate Wireless (PC)** works wired in **D-Input** mode, though Apple's generic HID driver doesn't expose gyro or vibration in that mode)*
+- GameSir wired controllers *(tested with the **GameSir Tegenaria Lite / T3 Lite — MenaRD Collaboration Edition** over USB-C; see mode switching below)*
 - Most generic Bluetooth gamepads
 - Arcade sticks and leverless boards that iOS recognizes as a native gamepad over Bluetooth or USB *(for example, the **Varmilo FK2** and **JunkFood Arcades SWORL — Standard edition in PC mode** work natively over USB-C; the **SWORL Multiconsole with Brook board** only connects to iOS in **Switch mode** as `POKKEN CONTROLLER`)*
 - Keyboards, which covers fightsticks and leverless boards running in **keyboard mode** (such as the **Varmilo HA10**)
@@ -68,6 +69,18 @@ Over wired USB-C on iOS, the **8BitDo 64** either shows up as **N64 Controller**
 2. Flip the switch on the back to **`S`**.
 3. Press **Start** to turn it on, then hold the small **Pair** button on the top edge (next to the USB-C port) for **3 seconds** until the LEDs blink rapidly.
 4. On iPhone or iPad, open **Settings → Bluetooth** and tap **N64 Controller**.
+
+### Switching modes on GameSir controllers (tested on GameSir Tegenaria Lite / T3 Lite)
+
+Many GameSir controllers auto-detect the host platform by default, which can land them in a different mode than you expect on iOS. For example, on the **GameSir Tegenaria Lite (T3 Lite) — MenaRD Collaboration Edition**, plugging in over USB-C can enumerate in **Switch mode** (`Pro Controller`, 1000 Hz, digital `ZL`/`ZR` triggers) instead of **DS4 mode**.
+
+To check or manually switch modes *(tested on the **GameSir Tegenaria Lite / T3 Lite**; hold **M** to check the current LED color)*:
+
+- **DS4 mode (Blue — iOS / PC / Android):** Hold **Home + B** for **2 seconds**.
+- **Switch mode (Red):** Hold **Home + Y** for **2 seconds**.
+- **Xbox / PC mode (Green):** Hold **Home + X** for **2 seconds**.
+- **Android mode (Yellow):** Hold **Home + A** for **2 seconds**.
+- **Restore auto-detection:** Hold **Home** for **10 seconds** *(manually switching modes disables auto-detect until restored)*.
 
 ### Using a mouse or trackball on iPhone (AssistiveTouch required)
 
