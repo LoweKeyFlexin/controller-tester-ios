@@ -116,6 +116,22 @@ If you accidentally tapped **Headphones**, undo it like this *(keep the controll
   <img src="./images/usb-audio-iphone/04-usb-audio-forget.png" width="205" alt="Step 4: Toggle Connected To Headphones OFF or Forget All USB Audio Accessories">
 </p>
 
+### Pressing the controller Home button closes the app (or opens Games / App Library)
+
+By default, iOS maps your controller's **Home** button (PS / Xbox / Guide / Home) to jump out of the app and open **Games** or **App Library**. To stop it from closing or leaving the app when you press Home:
+
+1. Open **Settings** and tap **General**.
+2. Tap **Game Controller**.
+3. Under **Home Button**, tap **Press Home Button to Open**.
+4. Choose **Fighter CT** *(if it isn't listed yet, tap **Other App** to select it)*.
+
+<p>
+  <img src="./images/home-button-iphone/01-settings-general.png" width="205" alt="Step 1: Settings -> General">
+  <img src="./images/home-button-iphone/02-general-game-controller.png" width="205" alt="Step 2: General -> Game Controller">
+  <img src="./images/home-button-iphone/03-game-controllers-home-button.png" width="205" alt="Step 3: Game Controllers -> Press Home Button to Open">
+  <img src="./images/home-button-iphone/04-press-home-button-fighter-ct.png" width="205" alt="Step 4: Press Home Button to Open -> Fighter CT">
+</p>
+
 ### How is reaction time measured?
 
 Results show in milliseconds and in **frames at 60 fps**, the FGC standard, so the number means the same thing across devices. On ProMotion screens (iPad Pro, iPhone 13 Pro and later) input sampling runs up to 120 Hz. Good for A/B-ing two boards: if one adds 3 frames of latency, you'll see it.
