@@ -10,24 +10,58 @@ iOS sees a controller through Apple's GameController framework. If iOS recognize
 
 **Works natively:**
 
-- PlayStation DualSense, DualSense Edge, DualShock 4
+- PlayStation DualSense, DualSense Edge *(back paddles and `Fn` buttons aren't exposed as standalone inputs on iOS — they emit whichever standard button is mapped in the onboard profile)*, DualShock 4
 - Nintendo Switch Pro Controller (**Bluetooth or wired USB-C**), Joy-Cons, and NSO N64 Controller (Bluetooth)
 - Xbox Wireless Controllers (Series / Bluetooth models) and **wired Xbox 360** gamepads
-- 8BitDo pads in most modes *(for the **8BitDo 64**, use **Bluetooth in `S` mode** — see below; the **8BitDo Ultimate Wireless (PC)** works wired in **D-Input** mode, though Apple's generic HID driver doesn't expose gyro or vibration in that mode)*
-- GameSir wired controllers *(tested with the **GameSir Tegenaria Lite / T3 Lite — MenaRD Collaboration Edition** over USB-C; see mode switching below)*
+- 8BitDo pads in specific modes:
+  - **8BitDo Ultimate Wireless (PC):** works in **2.4G** mode and wired USB-C **D-Input** mode *(Apple's generic HID driver doesn't expose gyro or vibration in wired D-Input mode)*
+  - **8BitDo Ultimate 3 Pro:** works **only in Switch mode** — hold **POWER + Y** to turn it on *(iOS sees a Nintendo Pro Controller, so face positions follow Nintendo layout rather than the printed Xbox labels)*
+  - **8BitDo 64:** works **only over Bluetooth in `S` mode** *(see below)*
+- GameSir controllers *(tested with **GameSir G8 Galileo** and **GameSir Tegenaria Lite / T3 Lite — MenaRD Collaboration Edition** over USB-C; see mode switching below)*
+- **Retro-Bit Street Fighter II Sega Genesis USB Dual Link** *(wired USB; all 6 face buttons, Start, Mode, and 8-way D-pad work)*
 - Most generic Bluetooth gamepads
-- Arcade sticks and leverless boards that iOS recognizes as a native gamepad over Bluetooth or USB *(for example, the **Varmilo FK2** and **JunkFood Arcades SWORL — Standard edition in PC mode** work natively over USB-C; the **SWORL Multiconsole with Brook board** only connects to iOS in **Switch mode** as `POKKEN CONTROLLER`)*
+- Arcade sticks and leverless boards that iOS recognizes as a native gamepad over Bluetooth or USB:
+  - **Hori Fighting Stick Alpha** *(wired **PS5** and **PS4** modes work; touchpad is not exposed on iOS, and **PC mode** doesn't register on iOS)*
+  - **Varmilo FK2** *(wired USB-C)*
+  - **JunkFood Arcades SWORL — Standard edition** *(wired USB-C in **PC mode**)*
+  - **JunkFood Arcades SWORL — Multiconsole (Brook board)** *(wired USB-C **only in Switch mode**, where it appears as `POKKEN CONTROLLER` without analog domes/L3/R3/Options; PS5/PS4/PC modes don't register on iOS)*
 - Keyboards, which covers fightsticks and leverless boards running in **keyboard mode** (such as the **Varmilo HA10**)
 
-**Doesn't work natively on iOS:** anything that leans on Sony's PS5 authentication chip or uses a non-allowlisted vendor USB/Bluetooth HID profile. iOS only speaks those protocols for first-party Sony, Microsoft, and Nintendo controllers (plus MFi), so these won't show up on their own:
+**Doesn't work natively on iOS:** anything that leans on Sony's PS5 authentication chip, uses a non-allowlisted vendor USB/Bluetooth HID profile, or requires a proprietary desktop driver. iOS only speaks those protocols for first-party Sony, Microsoft, and Nintendo controllers (plus MFi), so these won't show up on their own:
 
-- Victrix Pro BFG and Pro KO (all PS5 / PS4 / PC modes)
-- Qanba Obsidian and Sapphire
-- Corsair Novablade PRO *(wired PS5 / PS4 / PC and Bluetooth — iOS Settings shows a controller icon over Bluetooth, but iOS doesn't expose inputs to apps)*
-- Brook FGC converters and DualSense-impersonator boards
-- Third-party wired Switch-HID pads such as the **PowerA Nintendo Switch Fusion FightPad** *(unlike the official Nintendo Switch Pro Controller, third-party wired Switch pads aren't recognized over USB on iOS)*
+- **Victrix Pro BFG** and **Pro KO** *(all PS5 / PS4 / PC modes fail natively on iOS; Pro BFG works natively over wired USB on **Android**)*
+- **Qanba Obsidian / Obsidian 2** and **Sapphire** *(fail natively on iOS; Obsidian works natively over wired USB on **Android**)*
+- **Corsair Novablade PRO** *(wired PS5 / PS4 / PC and Bluetooth all fail on iOS — iOS Settings shows a controller icon over Bluetooth, but iOS never exposes inputs to apps; wired PS5 & PS4 modes work on **Android**)*
+- **Brook FGC / FGC 2** converters and DualSense-impersonator boards *(FGC doesn't appear at all; FGC 2 cycles connect/disconnect on most pads)*
+- Third-party wired Switch-HID pads such as the **PowerA Nintendo Switch Fusion FightPad** *(unlike the official Nintendo Switch Pro Controller, third-party wired Switch pads aren't recognized over USB on iOS — works over wired USB on **Android**)*
+- **Valve Steam Controller** *(relies on Valve's Steam Input driver rather than MFi / standard HID, so iOS exposes no gamepad profile)*
 
-Don't give up on those. A **MAYFLASH Magic NS2 in macOS Mode** rescues most of them. More on that below.
+Don't give up on Sony-auth-blocked sticks and pads. A **MAYFLASH Magic NS2 in macOS Mode** rescues most of them (confirmed with **Qanba Obsidian**, **Qanba Sapphire**, and **Brook-adapter** pads), and an original **MAYFLASH Magic NS in PS4 Mode** is confirmed working with the **Hori NOVLA**. More on that below.
+
+### Tested controllers: mode quirks & Android-only support
+
+Several controllers only work in a specific hardware mode on iOS — or work natively over USB on **Android** even when iOS blocks them:
+
+| Controller | iOS (tested) | Android (tested) | Mode / notes |
+|---|---|---|---|
+| **8BitDo 64** | **Bluetooth `S` mode only** | — | Wired USB (`S` or `D`) and Bluetooth `D` fail on iOS. |
+| **8BitDo Ultimate 3 Pro** | **Switch mode only** | — | Hold **POWER + Y** to power on; maps as Nintendo Pro Controller. |
+| **8BitDo Ultimate Wireless (PC)** | **2.4G** & **wired D-Input** | — | No gyro/rumble in wired D-Input; flipping back switch while wired drops USB. |
+| **GameSir Tegenaria Lite / T3 Lite** | **Wired USB-C** (DS4 / Switch) | — | Auto-detects host; hold **Home + B** (2s) for DS4 mode *(see below)*. |
+| **Hori Fighting Stick Alpha** | **Wired PS5 & PS4 modes** | **Wired PS4 mode** | Touchpad not exposed & **PC mode** fails on iOS; choose **Other Device** on USB audio popup. |
+| **Hori NOVLA** | **Via MAYFLASH Magic NS (PS4 Mode)** | — | Confirmed working through the original MAYFLASH Magic NS adapter. |
+| **JunkFood SWORL (Standard)** | **Wired USB-C PC mode** | — | Native `Xbox One` profile, 1000 Hz, analog domes work. |
+| **JunkFood SWORL (Multiconsole / Brook)** | **Wired USB-C Switch mode only** | — | Enumerates as `POKKEN CONTROLLER` (250 Hz, no domes/L3/R3/Options); PS5/PS4/PC modes fail on iOS. |
+| **Retro-Bit SF II Sega Genesis USB** | **Wired USB** | **Wired USB** | All 6 face buttons (`X/Y/Z/A/B/C`), Start, Mode, and D-pad work. |
+| **Varmilo FK2** | **Wired USB-C** | — | Works natively as an Xbox-class gamepad. |
+| **Varmilo HA10** | **Keyboard mode only** | **AUTO/PS5, PS4, Switch, & Keyboard** | Slide top-right toggle **right** for iOS; all 4 Brook controller modes fail on iOS (PC/XInput fails on Android too). |
+| **Corsair Novablade PRO** | **No** (all wired & BT modes) | **Wired PS5 & PS4 modes** | Android-only natively (wired PC/XInput mode is ignored on Android too). |
+| **PowerA Switch Fusion FightPad** | **No** (wired USB) | **Wired USB** (`DP`/`LS`/`RS`) | Android-only natively; third-party wired Switch-HID isn't allowlisted on iOS. |
+| **Qanba Obsidian / Obsidian 2** | **No natively** (rescued via **Magic NS2**) | **Wired USB** | Works natively on Android; use **MAYFLASH Magic NS2 (macOS Mode)** on iOS. |
+| **Qanba Sapphire** | **No natively** (rescued via **Magic NS2**) | — | Use **MAYFLASH Magic NS2 (macOS Mode)** on iOS. |
+| **Victrix Pro BFG** | **No natively** (PS5 / PS4 / PC) | **Wired PS5 & PC/XInput** | Works natively on Android; use **MAYFLASH Magic NS2 (macOS Mode)** on iOS. |
+| **Victrix Pro KO** | **No natively** | — | Same Sony-auth block as Pro BFG; use **MAYFLASH Magic NS2 (macOS Mode)** on iOS. |
+| **Valve Steam Controller** | **No** | — | Requires Steam Input driver; no MFi/standard HID gamepad profile on iOS. |
 
 ## Top fixes
 
