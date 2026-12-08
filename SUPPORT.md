@@ -236,3 +236,22 @@ When a controller won't work, more detail is better:
 This is a small project I keep up in spare time. Got a leverless board, stick, or oddball controller that isn't on the list? Send the info above. Adding a new controller class is usually a small change once I know what iOS reports for it.
 
 Aaron Lowe
+
+## Controller polling rate and screen refresh
+
+**One Fighter CT frame is 16.67 milliseconds.** Reaction Test uses 60 frames per second as its ruler and displays the result to one decimal place. Your screen’s refresh rate determines how often a new frame can appear. Your controller’s polling rate determines how often it can report an input.
+
+| Screen or controller | Rate | Interval | Interval in Fighter CT frames | Example scores one interval apart |
+|---|---:|---:|---:|---|
+| Phone or tablet display at 120 Hz | 120 Hz | 8.33 ms | 0.50f | 11.1f → 11.6f → 12.1f → 12.6f |
+| Galaxy A13 display at 90 Hz | 90 Hz | 11.11 ms | 0.667f | **11.1f → 11.8f → 12.5f → 13.1f** |
+| Phone or tablet display at 60 Hz | 60 Hz | 16.67 ms | 1.00f | 11.1f → 12.1f → 13.1f → 14.1f |
+| DualSense Edge (wired) or SWORL Standard (wired, PC mode) | 1,000 Hz | 1.00 ms | 0.06f | 11.1f → 11.2f → 11.3f → 11.3f |
+| SWORL Brook Multiconsole (wired, Switch mode) | 250 Hz | 4.00 ms | 0.24f | 11.1f → 11.4f → 11.6f → 11.9f |
+| Nintendo Switch Pro Controller (wired) | 125 Hz | 8.00 ms | 0.48f | 11.1f → 11.6f → 12.1f → 12.6f |
+| PowerA Fusion FightPad (wired, tested on Android) | 100 Hz | 10.00 ms | 0.60f | 11.1f → 11.7f → 12.3f → 12.9f |
+| 8BitDo 64 (Bluetooth, S mode) | ~100 Hz | ~10 ms | ~0.60f | Approximately 11.1f → 11.7f → 12.3f → 12.9f |
+
+**How to read the scores.** Each row starts at the same example time, about 11.133 frames, displayed as 11.1f. Each step adds one interval before rounding. At 90 Hz that’s two-thirds of a Fighter CT frame per step. At 1,000 Hz two neighboring steps can round to the same displayed score, as the two 11.3f results show. Each row illustrates the spacing from one clock with a fixed starting offset. In a real trial, when the screen shows GO and when the controller reports the press depend on separate clocks, so other scores can appear.
+
+The controller rates are estimates from the timing of input changes delivered to the operating system in the connections and modes shown. A 1 ms polling interval describes how often a controller can report. Total latency also includes the time for the device, app, and display to handle the input.
