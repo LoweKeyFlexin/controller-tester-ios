@@ -244,7 +244,7 @@ Aaron Lowe
 | Screen or controller | Rate | Interval | Interval in Fighter CT frames | Example scores one interval apart |
 |---|---:|---:|---:|---|
 | Phone or tablet display at 120 Hz | 120 Hz | 8.33 ms | 0.50f | 11.1f → 11.6f → 12.1f → 12.6f |
-| Galaxy A13 display at 90 Hz | 90 Hz | 11.11 ms | 0.667f | **11.1f → 11.8f → 12.5f → 13.1f** |
+| Galaxy A13 5G display at 90 Hz | 90 Hz | 11.11 ms | 0.667f | **11.1f → 11.8f → 12.5f → 13.1f** |
 | Phone or tablet display at 60 Hz | 60 Hz | 16.67 ms | 1.00f | 11.1f → 12.1f → 13.1f → 14.1f |
 | DualSense Edge (wired) or SWORL Standard (wired, PC mode) | 1,000 Hz | 1.00 ms | 0.06f | 11.1f → 11.2f → 11.3f → 11.3f |
 | SWORL Brook Multiconsole (wired, Switch mode) | 250 Hz | 4.00 ms | 0.24f | 11.1f → 11.4f → 11.6f → 11.9f |
@@ -255,3 +255,33 @@ Aaron Lowe
 **How to read the scores.** Each row starts at the same example time, about 11.133 frames, displayed as 11.1f. Each step adds one interval before rounding. At 90 Hz that’s two-thirds of a Fighter CT frame per step. At 1,000 Hz two neighboring steps can round to the same displayed score, as the two 11.3f results show. Each row illustrates the spacing from one clock with a fixed starting offset. In a real trial, when the screen shows GO and when the controller reports the press depend on separate clocks, so other scores can appear.
 
 The controller rates are estimates from the timing of input changes delivered to the operating system in the connections and modes shown. A 1 ms polling interval describes how often a controller can report. Total latency also includes the time for the device, app, and display to handle the input.
+
+## Android display refresh for Reaction Test
+
+On some Android phones, the display drops to a lower refresh rate while Reaction Test waits for green. Switching back to the higher rate can delay the first visible green frame. For repeatable results, use the same display mode, controller connection and input method each time.
+
+1. Open **Settings → Display**. Look for **Refresh rate**, **Smooth Display**, or **Motion smoothness** on Samsung. Choose the highest fixed mode if the phone offers one. Otherwise, enable the high or adaptive option.
+2. Turn off **Battery Saver** or **Power saving** during the test. Samsung sets the display to Standard while Power saving is on. [Samsung display settings](https://www.samsung.com/us/support/answer/ANS10003396/)
+3. If your phone has **Developer options → Show refresh rate**, check the number while Reaction Test is waiting for green. Watch for a change at GO. Turn the overlay off for your final runs. A 60 Hz screen presents on a 16.67 ms cadence, a 90 Hz screen on an 11.11 ms cadence, and a 120 Hz screen on an 8.33 ms cadence. Reaction scores still use the same 60 fps ruler.
+
+### Optional 90 Hz lock for the Galaxy A13 5G
+
+We tested this on a Samsung **Galaxy A13 5G (SM-A136U, Android 13 / One UI 5.1)**. The panel supports 60 and 90 Hz. With both Android refresh limits set to 90 Hz, we observed zero display-mode changes across six seeded green cues on this device. Results can vary by model and firmware. This setting applies across the phone and can increase battery use. [Samsung A13 5G specs](https://news.samsung.com/us/samsung-introduces-galaxy-a13-5g-us/) · [Android refresh-rate policy](https://source.android.com/docs/core/graphics/multiple-refresh-rate)
+
+With [Android Platform Tools](https://developer.android.com/tools/releases/platform-tools) installed and [USB debugging](https://developer.android.com/tools/adb#Enabling) enabled, connect the phone and save both current values before changing them:
+
+```sh
+adb shell settings get system min_refresh_rate
+adb shell settings get system peak_refresh_rate
+adb shell settings put system peak_refresh_rate 90.0
+adb shell settings put system min_refresh_rate 90.0
+```
+
+Check the refresh indicator again during the static wait. To restore the original settings, use `settings put system` with each saved numeric value. For each value that originally read `null`, delete that override instead:
+
+```sh
+adb shell settings delete system min_refresh_rate
+adb shell settings delete system peak_refresh_rate
+```
+
+Package removal and other system tuning are unnecessary for this refresh-rate adjustment.
