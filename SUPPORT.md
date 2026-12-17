@@ -170,6 +170,14 @@ By default, iOS maps your controller's **Home** button (PS / Xbox / Guide / Home
 
 Results show in milliseconds and in **frames at 60 fps**, the FGC standard, so the number means the same thing across devices. On ProMotion screens (iPad Pro, iPhone 13 Pro and later) input sampling runs up to 120 Hz. Good for A/B-ing two boards: if one adds 3 frames of latency, you'll see it.
 
+### What counts as Other in Reaction Test?
+
+**Other** is the global leaderboard for supported inputs that Fighter CT can distinguish from Touch, Controller, Keyboard and Mouse. On iPad, Apple Pencil scores go to **Other**. On Android, stylus input also qualifies when the system identifies it as a stylus.
+
+The score follows the input Fighter CT receives. For example, a foot pedal or accessibility switch that sends a Space key press can score as **Keyboard**. A trigger that sends a mouse click can score as **Mouse**. An unfamiliar accessory doesn’t automatically qualify for **Other**.
+
+To check yours, open **Diagnostics → Connection** and watch **Live input events** while you press and release a control. If the accessory has several modes, try each one. Seeing a device listed confirms only that it was detected. Reaction Test also needs to recognize the press before it can score it.
+
 ## Using the Combo Editor
 
 Combo Practice plays back a combo as a scrolling note highway and grades your timing against it. The **Combo Editor** is where you build or tune one. Open it from the Combo Practice screen with **Combo Editor**, or from a recording's menu.
